@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer base {
+    * {
+        @apply p-0 m-0 box-border;
+    }
+
+    body {
+        @apply h-screen bg-[#060ab2] flex;
+    }
+
+}
+
+@layer components {
+    .memory-game {
+        @apply w-[640px] h-[640px] flex flex-wrap m-auto perspective-[1000px];
+    }
+
+    .memory-card {
+        @apply w-[calc(25%-10px)] h-[calc(33.333%-10px)] m-[5px] relative transform scale-100 transform-3d transition-transform duration-500;
+    }
+
+    .memory-card:active {
+        @apply transform scale-[0.97] transition duration-200;
+    }
+
+    .memory-card.flip {
+        @apply transform rotate-y-180;
+    }
+
+    .front-face,
+    .back-face {
+        @apply absolute w-full h-full p-[20px] bg-[#1c7ccc] rounded-[5px] backface-hidden;
+    }
+
+    .front-face {
+        @apply transform rotate-y-180;
+    }
+}
